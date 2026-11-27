@@ -503,6 +503,15 @@ class Dps implements DpsInterface
         //    $infdps_inner->appendChild($interm_inner);
         //}
 
+        if (isset($this->std->infdps->inddest)) {
+            $this->dom->addChild(
+                $infdps_inner,
+                'indDest',
+                (string)$this->std->infdps->inddest,
+                true
+            );
+        }
+
         $serv_inner = $this->dom->createElement('serv');
         $infdps_inner->appendChild($serv_inner);
 
@@ -1143,12 +1152,14 @@ class Dps implements DpsInterface
                     $this->std->infdps->ibscbs->tpentegov
                 );
             }
-            $this->dom->addChild(
-                $ibscbs_inner,
-                'indDest',
-                $this->std->infdps->ibscbs->inddest,
-                true
-            );
+            if (isset($this->std->infdps->ibscbs->inddest) && !isset($this->std->infdps->inddest)) {
+                $this->dom->addChild(
+                    $ibscbs_inner,
+                    'indDest',
+                    $this->std->infdps->ibscbs->inddest,
+                    true
+                );
+            }
             if (isset($this->std->infdps->ibscbs->valores->trib)) {
                 $ibscbs_valores_inner = $this->dom->createElement('valores');
                 $ibscbs_inner->appendChild($ibscbs_valores_inner);
