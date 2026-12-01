@@ -550,6 +550,13 @@ class Dps implements DpsInterface
                 true
             );
         }
+        // XSD produção: xDescServ antes de cNBS / cAtvSN / cIntContrib (vide DPS na NFSe municipal autorizada)
+        $this->dom->addChild(
+            $cserv_inner,
+            'xDescServ',
+            $this->std->infdps->serv->cserv->xdescserv,
+            true
+        );
         if (isset($this->std->infdps->serv->cserv->cnbs)) {
             $this->dom->addChild(
                 $cserv_inner,
@@ -574,12 +581,6 @@ class Dps implements DpsInterface
                 true
             );
         }
-        $this->dom->addChild(
-            $cserv_inner,
-            'xDescServ',
-            $this->std->infdps->serv->cserv->xdescserv,
-            true
-        );
 
         //grupo comExt
         if (isset($this->std->infdps->serv->comext)) {
