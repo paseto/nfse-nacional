@@ -133,14 +133,15 @@ class Dps implements DpsInterface
                 $this->std->infdps->cmotivoemisti
             );
         }
-        $finNfse = $this->std->infdps->finnfse
-            ?? ($this->std->infdps->ibscbs->finnfse ?? 0);
-        $this->dom->addChild(
-            $infdps_inner,
-            'finNFSe',
-            (string)$finNfse,
-            true
-        );
+        // finNFSe só após NT 009 Release 2 (layout novo); omitir se o emissor não enviar o campo
+        if (isset($this->std->infdps->finnfse)) {
+            $this->dom->addChild(
+                $infdps_inner,
+                'finNFSe',
+                (string)$this->std->infdps->finnfse,
+                true
+            );
+        }
         if (isset($this->std->infdps->chnfserej)) {
             $this->dom->addChild(
                 $infdps_inner,
